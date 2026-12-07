@@ -1,1 +1,3 @@
-Welcome to Student Management System
+Welcome to Student Management Systemgit add .
+git commit -m "Added conflict practice file"
+Welcome to Student Management System - Version A
