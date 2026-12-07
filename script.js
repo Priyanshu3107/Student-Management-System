@@ -1,10 +1,9 @@
 
 // Student Management System
 
-// Function to add a new student
+// Add Student Function
 function addStudent() {
 
-    // Get input values
     let name = document.getElementById("name").value.trim();
 
     let course = document.getElementById("course").value.trim();
@@ -17,27 +16,42 @@ function addStudent() {
         return;
     }
 
-    // Create a new list item
+    // Create student list item
     let li = document.createElement("li");
 
-    // Store student information
-    li.textContent = name + " - " + course;
+    // Student details
+    let studentDetails = document.createElement("span");
 
-    // Add student to the list
+    studentDetails.textContent = name + " - " + course;
+
+    // Delete button
+    let deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.onclick = function () {
+        deleteStudent(li);
+    };
+
+    // Add details and button to list item
+    li.appendChild(studentDetails);
+
+    li.appendChild(deleteButton);
+
+    // Add student to list
     document.getElementById("studentList").appendChild(li);
 
-    // Clear input fields
+    // Clear form
     clearForm();
 
-    // Show success message
-    alert("Student added successfully!");
-
-    // Refresh search results if a search is active
+    // Refresh search
     searchStudent();
+
+    alert("Student added successfully!");
 }
 
 
-// Function to clear the registration form
+// Clear Form Function
 function clearForm() {
 
     document.getElementById("name").value = "";
@@ -47,28 +61,26 @@ function clearForm() {
 }
 
 
-// Function to search students
+// Search Student Function
 function searchStudent() {
 
-    // Get search input
     let searchValue = document
         .getElementById("search")
-        .value.toLowerCase()
+        .value
+        .toLowerCase()
         .trim();
 
-    // Get all student list items
     let students = document
         .getElementById("studentList")
         .getElementsByTagName("li");
 
-    // Search through student records
     for (let i = 0; i < students.length; i++) {
 
         let studentDetails = students[i]
+            .querySelector("span")
             .textContent
             .toLowerCase();
 
-        // Show matching students
         if (studentDetails.includes(searchValue)) {
 
             students[i].style.display = "";
@@ -78,5 +90,22 @@ function searchStudent() {
             students[i].style.display = "none";
 
         }
+    }
+}
+
+
+// Delete Student Function
+function deleteStudent(studentItem) {
+
+    let confirmation = confirm(
+        "Are you sure you want to delete this student?"
+    );
+
+    if (confirmation) {
+
+        studentItem.remove();
+
+        alert("Student deleted successfully!");
+
     }
 }
